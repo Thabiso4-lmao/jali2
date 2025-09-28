@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jali Arduino</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <img src="app-icon.png" alt="Jali Arduino" class="splash-icon">
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="hidden">
+        <h1>Jali Arduino</h1>
+
+        <!-- Shortcuts -->
+        <div class="shortcuts">
+            <button onclick="sendCommand('LED_ON')">💡 LED ON</button>
+            <button onclick="sendCommand('LED_OFF')">💡 LED OFF</button>
+            <button onclick="voiceCommand()">🎤 Voice</button>
+        </div>
+
+        <!-- Menus -->
+        <div class="menus">
+            <button onclick="showComponents()">🛒 Recommended Components</button>
+            <button onclick="showBluetooth()">📶 Bluetooth Connection</button>
+            <button onclick="toggleSettings()">⚙️ Settings</button>
+        </div>
+
+        <!-- Recommended Components -->
+        <div id="components" class="hidden menu-content">
+            <h2>Recommended Electronic Components</h2>
+            <ul>
+                <li>Arduino UNO</li>
+                <li>HC-06 Bluetooth Module</li>
+                <li>LEDs, Resistors</li>
+                <li>Motors & Servos</li>
+                <li>Jumper Wires</li>
+            </ul>
+            <button onclick="closeMenu('components')">Back</button>
+        </div>
+
+        <!-- Bluetooth Devices -->
+        <div id="bluetooth" class="hidden menu-content">
+            <h2>Available Bluetooth Devices</h2>
+            <ul id="bt-list">
+                <!-- Filled by JS -->
+            </ul>
+            <button onclick="closeMenu('bluetooth')">Back</button>
+        </div>
+
+        <!-- Settings -->
+        <div id="settings" class="hidden menu-content">
+            <h2>Settings</h2>
+            <label for="language">Select Language for Voice Commands:</label>
+            <select id="language">
+                <option value="af-ZA">Afrikaans</option>
+                <option value="en-ZA">English</option>
+                <option value="xh-ZA">Xhosa</option>
+                <option value="zu-ZA">Zulu</option>
+                <option value="st-ZA">Sesotho</option>
+                <option value="tn-ZA">Setswana</option>
+                <option value="ss-ZA">Swati</option>
+                <option value="ve-ZA">Venda</option>
+                <option value="nr-ZA">Southern Ndebele</option>
+                <option value="ts-ZA">Tsonga</option>
+                <option value="nd-ZA">Northern Ndebele</option>
+            </select>
+            <div class="buttons">
+                <button onclick="sendCommand('LED_ON')">LED ON</button>
+                <button onclick="sendCommand('LED_OFF')">LED OFF</button>
+            </div>
+            <button onclick="closeMenu('settings')">Back</button>
+        </div>
+
+        <p id="status">Status: Not connected</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

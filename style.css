@@ -1,0 +1,71 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.hidden {
+    display: none;
+}
+
+#splash-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.splash-icon {
+    width: 150px;
+    height: 150px;
+}
+
+#home-page {
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.shortcuts button, .menus button, .buttons button {
+    padding: 10px;
+    margin: 5px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #ff6b6b;
+    color: white;
+    transition: 0.3s;
+}
+
+.shortcuts button:hover, .menus button:hover, .buttons button:hover {
+    background-color: #ff4757;
+}
+
+.menu-content {
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#status {
+    margin-top: 15px;
+    font-weight: bold;
+}
